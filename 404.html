@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<title>Not found</title>
+	<script>
+		// old links: /quotes/id/123 and /bounds/id/12
+		var m = location.pathname.match(/^\/(quotes|bounds)\/id\/(\d+)\/?$/);
+		if (m) { location.replace((m[1] === 'quotes' ? '/quotes/newrandom/#' : '/bounds/random/#') + m[2]); }
+	</script>
+</head>
+<body><p>Page not found. <a href="/">Go to the front page</a></p></body>
+</html>
