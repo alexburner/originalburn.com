@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head><meta charset="utf-8">
+		
+		<meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+		<title>bound relationships</title>
+		<meta name="author" content="Alex Burner">
+		<meta name="description" content="a bound relationship: two opposite actions twisted through each other in a perpetual ouroborus">
+		<meta name="viewport" content="width=device-width, initial-scale=0.8">
+		<link rel="icon" type="image/ico" href="/img/favicon.ico">
+		<style type="text/css">
+
+		    html, body {
+		    	width: 100%;
+		    	height: 100%;
+		    	margin: 0;
+		    	padding: 0;
+		    }
+			html {
+				overflow: hidden;
+				font-family: sans-serif;
+				background-color: #222;
+				background: url('/img/alkai.jpg') no-repeat center center fixed;
+				-webkit-background-size: cover;
+				-moz-background-size: cover;
+				-o-background-size: cover;
+				background-size: cover;
+			}
+			#wrapper {
+				width: 800px;
+				height: 100%;
+				margin: 0 auto;
+				position: relative;
+			}
+
+			#bounds {
+				position: relative;
+				top: 128px;
+			}
+			h1 {
+				width: 100%;
+				margin: 0 0 48px;
+				text-align: center;
+				font-size: 24px;
+			}
+			span {
+				padding: 0.7em 1em 0.6em;
+				background-color: #FFF;
+				color: #222;
+			}
+
+			#reroll {
+				height: 60px;
+				position: absolute;
+				left: 0;
+				right: 0;
+				bottom: 64px;
+			}
+			#reroll a {
+				display: block;
+				width: 60px;
+				height: 60px;
+				margin: 0 auto;
+				background: url('/img/refresh.png');
+				text-indent: 100%;
+				overflow: hidden;
+			}
+			#reroll a:hover {
+				background: url('/img/refresh_hover.png');
+			}
+
+		</style>
+	</head>
+	<body>
+		<div id="wrapper">
+			<div id="bounds">
+				<h1><span></span></h1>
+				<h1><span></span></h1>
+			</div>
+			<div id="reroll">
+				<a href="/bounds/random" title="Roll again">
+					Roll
+				</a>
+			</div>
+		</div>
+		<script>
+		(function () {
+			var bounds = [{"id": "1", "counter": "Our choices define us", "clockwise": "We define our choices"}, {"id": "2", "counter": "Dominant shapes submissive", "clockwise": "Submissive shapes dominant"}, {"id": "3", "counter": "Our reputation influences us", "clockwise": "We influence our reputation"}, {"id": "4", "counter": "The sun rises before it sets", "clockwise": "The sun sets before it rises"}, {"id": "5", "counter": "Limitations form inspirations", "clockwise": "Inspirations form limitations"}, {"id": "6", "counter": "Perspective influences perception", "clockwise": "Perception influences perspective"}, {"id": "7", "counter": "Our actions affect expectations", "clockwise": "Expectations affect our actions"}, {"id": "8", "counter": "Life begets death", "clockwise": "Death begets life"}, {"id": "9", "counter": "Unity emerges from fragments", "clockwise": "Fragments emerge from unity"}, {"id": "10", "counter": "With creation comes destruction", "clockwise": "With destruction comes creation"}, {"id": "11", "counter": "Everything is nothing", "clockwise": "Nothing is everything"}, {"id": "12", "counter": "Waking life feeds into dreams", "clockwise": "Dreams feed into waking life"}, {"id": "13", "counter": "We create opportunities", "clockwise": "Opportunities create us"}, {"id": "14", "counter": "We make stereotypes", "clockwise": "Stereotypes make us"}, {"id": "15", "counter": "We influence our environment", "clockwise": "Our environment influences us"}, {"id": "16", "counter": "We exist within our world", "clockwise": "Our world exists within us"}, {"id": "17", "counter": "We share our self with others", "clockwise": "Others share their self with us"}, {"id": "18", "counter": "Experience improves taste", "clockwise": "Taste improves experience"}, {"id": "19", "counter": "Each person feeds into the group", "clockwise": "The group feeds into each person"}, {"id": "20", "counter": "Our songs weave into the one song", "clockwise": "The one song weaves into our songs"}, {"id": "21", "counter": "We respond to our desires", "clockwise": "Our desires respond to us"}, {"id": "22", "counter": "What you do in life echoes through eternity", "clockwise": "Eternity echoes through what you do in life"}, {"id": "23", "counter": "Competition fuels cooperation", "clockwise": "Cooperation fuels competition"}, {"id": "25", "counter": "E pluribus unum", "clockwise": "E unum pluribus"}, {"id": "26", "counter": "Our identity drives our media", "clockwise": "Our media drives our identity"}, {"id": "27", "counter": "Makers follow standards", "clockwise": "Standards follow makers"}, {"id": "29", "counter": "We do as we are", "clockwise": "We are as we do"}, {"id": "30", "counter": "The shared experience feeds into our own", "clockwise": "Our own experience feeds into the shared"}, {"id": "31", "counter": "This moment affects how we see our past and future", "clockwise": "Our past and future affect how we see this moment"}, {"id": "32", "counter": "You create the future you imagine", "clockwise": "The future you imagine creates you"}, {"id": "33", "counter": "Every problem has solutions", "clockwise": "Every solution has problems"}, {"id": "35", "counter": "Each of us has something to share with the world", "clockwise": "The world has something to share with each of us"}, {"id": "36", "counter": "Reality shapes the observer", "clockwise": "The observer shapes reality"}, {"id": "37", "counter": "The chicken makes the egg", "clockwise": "The egg makes the chicken"}, {"id": "38", "counter": "The seed grows the plant", "clockwise": "The plant grows the seed"}, {"id": "39", "counter": "Rewarding the long-term self punishes the short-term self", "clockwise": "Rewarding the short-term self punishes the long-term self"}, {"id": "40", "counter": "Spirituality can be found in science", "clockwise": "Science can be found in spirituality"}, {"id": "41", "counter": "Every end has within it the seeds of a new beginning", "clockwise": "Every beginning has within it the seeds of its own end"}];
+			var spans = document.querySelectorAll('#bounds span');
+			var current = null;
+			function show(bound) {
+				current = bound;
+				spans[0].textContent = bound.counter;
+				spans[1].textContent = bound.clockwise;
+			}
+			function roll() {
+				var others = bounds.filter(function (b) { return b !== current; });
+				show(others[Math.floor(Math.random() * others.length)]);
+			}
+			var linked = bounds.filter(function (b) { return b.id === location.hash.slice(1); })[0];
+			if (linked) { show(linked); } else { roll(); }
+			document.querySelector('#reroll a').addEventListener('click', function (e) {
+				e.preventDefault();
+				roll();
+			});
+		})();
+	</script>
+	</body>
+</html>
